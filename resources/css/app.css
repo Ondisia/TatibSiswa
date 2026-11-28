@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import 'select2/dist/css/select2.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../resources/views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Warna kustom yang sebelumnya didefinisikan lewat CDN Tailwind */
+    --color-slate-850: #151e2e;
+    --color-slate-950: #0b0f19;
+
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #3730a3;
+    --color-brand-900: #312e81;
+}
+
+/* Ikon interaktif: halus, responsif, dan tidak mengubah ukuran teks */
+.fa-icon {
+    display: inline-block;
+    transition: transform 180ms ease, color 180ms ease, filter 180ms ease;
+}
+
+/* Aturan di atas mengalahkan utilitas .hidden dari Tailwind karena urutannya,
+   jadi pasangkan kembali agar ikon yang disembunyikan benar-benar hilang. */
+.fa-icon.hidden,
+.fa-icon[hidden] {
+    display: none;
+}
+
+/* Latar light bersama untuk halaman login dan area aplikasi. */
+.soft-bg {
+    background-color: #f8fafc;
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.10) 0, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(14, 165, 233, 0.09) 0, transparent 40%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.group:hover .fa-icon,
+a:hover .fa-icon,
+button:hover .fa-icon {
+    transform: translateY(-1px) scale(1.12);
+}
+
+.fa-icon-rotate {
+    transition: transform 180ms ease, color 180ms ease;
+}
+
+.group:hover .fa-icon-rotate,
+a:hover .fa-icon-rotate {
+    transform: rotate(-8deg) scale(1.15);
+}
+
+/* Select2 — disesuaikan dengan gaya Tailwind aplikasi */
+.select2-container {
+    width: 100% !important;
+}
+
+.select2-container--default .select2-selection--single {
+    height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #1e293b;
+    font-size: 0.875rem;
+    line-height: 40px;
+    padding-left: 1rem;
+    padding-right: 2.25rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: #94a3b8;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px;
+    right: 0.6rem;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.16);
+    outline: none;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__clear {
+    color: #94a3b8;
+    font-size: 1.25rem;
+    margin-right: 0.35rem;
+    cursor: pointer;
+}
+
+.select2-dropdown {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgb(15 23 42 / 0.12);
+    overflow: hidden;
+    z-index: 80;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.16);
+}
+
+.select2-container--default .select2-results__option {
+    padding: 9px 14px;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #4f46e5;
+    color: #fff;
+}
+
+.select2-container--default .select2-results__option--selected {
+    background-color: #eef2ff;
+    color: #3730a3;
+}
+
+.select2-container--default .select2-results__group {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 8px 14px 4px;
+}
+
+/* Variant ringkas untuk filter/select kecil di header tabel. */
+.select2-container--default .select2-selection--single.select2-selection--compact {
+    height: 34px;
+    border-radius: 10px;
+}
+
+.select2-container--default .select2-selection--single.select2-selection--compact .select2-selection__rendered {
+    font-size: 0.75rem;
+    line-height: 32px;
+    padding-left: 0.75rem;
+    padding-right: 2rem;
+}
+
+.select2-container--default .select2-selection--single.select2-selection--compact .select2-selection__arrow {
+    height: 32px;
+    right: 0.45rem;
+}
+
+.select2-container--default .select2-selection--single.select2-selection--compact .select2-selection__clear {
+    font-size: 1rem;
+    margin-right: 0.15rem;
+}
